@@ -1,0 +1,38 @@
+﻿@{
+    ViewData["Title"] = "Système de Gestion des Inscriptions";
+}
+
+<div class="text-center">
+    <h1 class="display-4"> Système de Gestion des Inscriptions</h1>
+    <p class="lead">Application de gestion académique avec Entity Framework et PostgreSQL</p>
+    
+    <div class="row mt-5">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title"> Gestion des Élèves</h5>
+                    <p class="card-text">Gérez les étudiants, leurs matricules et informations personnelles.</p>
+                    <a href="/Inscription" class="btn btn-primary">Accéder</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title"> Inscriptions</h5>
+                    <p class="card-text">Créez et gérez les inscriptions académiques des étudiants.</p>
+                    <a href="/Inscription/Create" class="btn btn-success">Créer une inscription</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="mt-4">
+        <h3>Tests rapides :</h3>
+        <div class="btn-group mt-2" role="group">
+            <a href="/api/test/testdb" class="btn btn-outline-info">Test Base de Données</a>
+            <a href="/Inscription/ParClasse?classeCode=G1" class="btn btn-outline-secondary">Voir Classe G1</a>
+            <a href="/Inscription/Liste" class="btn btn-outline-primary">Toutes les inscriptions</a>
+        </div>
+    </div>
+</div>

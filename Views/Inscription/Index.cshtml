@@ -1,0 +1,112 @@
+@{
+    ViewData["Title"] = "Tableau de bord - Inscriptions";
+}
+
+<div class="container mt-4">
+    <h1 class="mb-4">📊 Tableau de bord des inscriptions</h1>
+    
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card text-white bg-primary">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Étudiants</h5>
+                    <p class="card-text display-6">@ViewBag.TotalEtudiants</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-success">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Inscriptions</h5>
+                    <p class="card-text display-6">@ViewBag.TotalInscriptions</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-info">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Classes</h5>
+                    <p class="card-text display-6">@ViewBag.TotalClasses</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-warning">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Années</h5>
+                    <p class="card-text display-6">@ViewBag.TotalAnnees</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h4>Actions rapides</h4>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <a asp-action="Create" class="btn btn-success btn-lg w-100 py-3">
+                        <i class="bi bi-plus-circle"></i> Créer une nouvelle inscription
+                    </a>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <a asp-action="Liste" class="btn btn-primary btn-lg w-100 py-3">
+                        <i class="bi bi-list-ul"></i> Voir toutes les inscriptions
+                    </a>
+                </div>
+            </div>
+            
+            <div class="mt-4">
+                <h5>Recherche par classe</h5>
+                <form asp-action="ParClasse" method="get" class="row g-3">
+                    <div class="col-md-8">
+                        <select name="classeCode" class="form-select" required>
+                            <option value="">Sélectionnez une classe...</option>
+                            <option value="G1">G1 - Génie Informatique 1</option>
+                            <option value="G2">G2 - Génie Informatique 2</option>
+                            <option value="G3">G3 - Génie Informatique 3</option>
+                            <option value="CP1">CP1 - Classe Préparatoire 1</option>
+                            <option value="CP2">CP2 - Classe Préparatoire 2</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <button type="submit" class="btn btn-info w-100">
+                            <i class="bi bi-search"></i> Rechercher
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <div class="card">
+            <div class="card-header">
+                <h4>Liens utiles</h4>
+            </div>
+            <div class="card-body">
+                <div class="list-group">
+                    <a href="/Init" class="list-group-item list-group-item-action">
+                        <i class="bi bi-database-add"></i> Initialiser les données de test
+                    </a>
+                    <a href="/api/test/testdb" class="list-group-item list-group-item-action" target="_blank">
+                        <i class="bi bi-check-circle"></i> Tester la connexion à la base de données
+                    </a>
+                    <a href="/Home" class="list-group-item list-group-item-action">
+                        <i class="bi bi-house"></i> Retour à l'accueil
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
